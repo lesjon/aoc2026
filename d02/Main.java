@@ -1,6 +1,6 @@
-int step(char c){
+int step(int c){
 	return  switch(c) {
-		case 'r' -> 0;
+		case 'r' -> 6;
 		case 'o' -> 1;
 		case 'y' -> 2;
 		case 'g' -> 3;
@@ -11,13 +11,16 @@ int step(char c){
 }
 
 void main() throws Exception {
-	var lines = Files.lines(Path.of("input.txt"));
+	var lines = Files.lines(Path.of("test.txt"));
 	var line = lines.findFirst().get();
+
 	int current = 0;
 	int dist = 0;
-	for(char c : line.toCharArray()) {
-		IO.println("c: " + c);
-		int next = step(c);
+	var steps = line.chars().map(c  -> step(c)).sorted().toArray();
+
+
+	for(int i = steps.length-1; i>= 0; i--) {
+		int next = steps[i];
 		if(next <= current) dist += 6;
 		dist += next - current;
 		current = next;
