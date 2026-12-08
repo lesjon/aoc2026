@@ -14,14 +14,38 @@ sealed interface Location {
 }
 
 record Coordinates(String id, Vec vec) implements Location {}
+
 record DistanceFrom(String id, Vec diff, String to) implements Location {
 	public Vec vec() {
-		return locations.get(to).get(0).vec().add(diff);
+		IO.println(this);
+		for(Location l : locations.get(to)) {
+			try {
+				return l.vec().add(diff);
+			} catch (Exception e) {
+				IO.println(e);
+			}
+		}
+		throw new IllegalStateException();
 	}
 }
+
 record Between(String id, String start, String end) implements Location {
 	public Vec vec() {
-		return locations.get(start).get(0).vec().middle(locations.get(end).get(0).vec());
+		IO.println(this);
+		for(Location s : locations.get(start)) {
+			try{
+				for(Location e : locations.get(end)) {
+					try {
+						return s.vec().middle(e.vec());
+					} catch (Exception ex) {
+						IO.println(ex);
+					}
+				}
+			} catch (Exception e) {
+				IO.println(e);
+			}
+		}
+		throw new IllegalStateException();
 	}
 }
 
@@ -47,7 +71,12 @@ void main() throws Exception {
 
 	Location.locations.putAll(lines.map(s -> parse(s)).collect(Collectors.groupingBy(Location::id)));
 
-	IO.println(Location.locations);
-
-	IO.println(Location.locations.get("SHOVEL").get(0).vec());
+	for(Location l : Location.locations.get("X")){
+		IO.println(l);
+		try {
+			IO.println(l.vec());
+		} catch (Exception e) {
+			IO.println(e);
+		}
+	}
 }
