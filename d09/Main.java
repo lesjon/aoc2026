@@ -89,12 +89,13 @@ boolean fixKnownIssues(char[][] pcb){
 
 void display(char[][] pcb) {
 	for(char[] cs : pcb) {
-		IO.println(Arrays.toString(cs));
+		IO.println(new String(cs));
 	}
+	IO.println();
 }
 
 void main() throws Exception {
-	var lines = Files.lines(Path.of("input.txt"));
+	var lines = Files.lines(Path.of("test.txt"));
 	char[][] pcb = parse(lines);
 
 	boolean anyFixed = false;
